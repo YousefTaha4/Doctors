@@ -1,0 +1,1207 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>لستة دكاترة مصر الجديدة</title>
+<meta name="description" content="أداة شخصية لتسجيل زيارة الدكاترة: المراكز والمواعيد والأوردرات والفيدباك. البيانات بتتخزن على جهازك.">
+<meta name="theme-color" content="#4F7A6C">
+<meta name="color-scheme" content="light">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="لستة الدكاترة">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+:root {
+  --bg: #F7F4F1;
+  --card: #FFFFFF;
+  --ink: #251F21;
+  --ink2: #5C5557;
+  --line: #E6E1DD;
+  --sage: #3F6B5D;
+  --sage-bg: #E9F1EE;
+  --amber-bg: #F6EFE4;
+  --amber-ink: #6B5230;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Arabic", "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  padding-bottom: env(safe-area-inset-bottom);
+}
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: rgba(247, 244, 241, 0.96);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  padding-top: env(safe-area-inset-top);
+}
+.top-in { max-width: 720px; margin: 0 auto; padding: 10px 16px 0; }
+.brand h1 { margin: 0; font-size: 19px; font-weight: 700; letter-spacing: -0.01em; }
+.me-line { margin: 2px 0 0; font-size: 13px; color: var(--ink2); }
+.me-line a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.nav { display: flex; gap: 18px; margin-top: 6px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink2); text-decoration: none; font-size: 14px; }
+.nav a.on { color: var(--ink); box-shadow: inset 0 -2px 0 var(--ink); }
+
+.app { max-width: 720px; margin: 0 auto; padding: 16px 16px 40px; }
+.foot { max-width: 720px; margin: 0 auto; padding: 0 16px 32px; color: var(--ink2); font-size: 12px; }
+.foot p { margin: 0; }
+
+.strip { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0 0 16px; font-size: 13px; color: var(--ink2); }
+.strip b { color: var(--ink); }
+
+.field { display: block; margin: 0 0 12px; }
+.field span { display: block; font-size: 13px; color: var(--ink2); margin-bottom: 4px; }
+.input, .textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  min-height: 46px;
+}
+.textarea { resize: vertical; min-height: 96px; }
+.input:focus, .textarea:focus { outline: 2px solid var(--sage); outline-offset: 1px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.filters button {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 9px 16px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.filters button.on { background: var(--sage); border-color: var(--sage); color: #fff; }
+.count { margin: 0 0 6px; font-size: 13px; color: var(--ink2); }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li + li { border-top: 1px solid var(--line); }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 12px 0;
+  text-decoration: none;
+  color: inherit;
+}
+.row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.row-name { font-weight: 600; }
+.row-meta { font-size: 13px; color: var(--ink2); overflow-wrap: anywhere; }
+.badge { flex: none; padding: 3px 10px; border-radius: 999px; background: var(--sage-bg); color: var(--sage); font-size: 12px; }
+.idle { flex: none; font-size: 12px; color: var(--ink2); }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin: 0 0 16px; }
+.card h2 { margin: 0 0 4px; font-size: 18px; }
+.card h3 { margin: 0 0 8px; font-size: 15px; }
+.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: var(--ink2); text-decoration: none; font-size: 14px; }
+
+.facts { margin: 8px 0 12px; }
+.fact { display: flex; flex-direction: column; gap: 1px; padding: 9px 0; border-top: 1px solid var(--line); }
+.fact:first-child { border-top: 0; }
+.fact-label { font-size: 12px; color: var(--ink2); }
+.fact-value { overflow-wrap: anywhere; }
+.fact-value a { font-weight: 600; }
+
+.pchips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 14px; }
+.pchip { padding: 3px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--ink2); }
+
+.callbox { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.callbox .hint { flex: 1 1 150px; }
+.callbox a { font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
+
+.entries { list-style: none; margin: 0; padding: 0; }
+.entry { padding: 14px 0; border-top: 1px solid var(--line); }
+.entry-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 6px; }
+.type { padding: 2px 10px; border-radius: 999px; font-size: 12px; }
+.type[data-type="أوردر"] { background: var(--sage-bg); color: var(--sage); }
+.type[data-type="فيدباك"] { background: #EDEFF1; color: #3D4A56; }
+.type[data-type="ملاحظة"] { background: var(--amber-bg); color: var(--amber-ink); }
+.date { font-size: 12px; color: var(--ink2); }
+.date.none { border: 1px dashed var(--line); border-radius: 999px; padding: 1px 8px; }
+.etext { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.esrc { margin: 6px 0 0; font-size: 12px; color: var(--ink2); }
+.enote { margin: 4px 0 0; font-size: 12px; color: var(--ink2); }
+.del { margin-inline-start: auto; background: none; border: 0; padding: 6px 2px; min-height: 36px; color: var(--ink2); font-size: 12px; text-decoration: underline; cursor: pointer; }
+
+.form { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 4px; }
+.btn {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 18px;
+  min-height: 46px;
+  cursor: pointer;
+  font-weight: 600;
+}
+.btn.primary { background: var(--sage); border-color: var(--sage); color: #fff; }
+.btn.ghost { background: transparent; font-weight: 400; color: var(--ink2); }
+.btn[disabled] { opacity: 0.45; cursor: default; }
+.hint { margin: 6px 0; font-size: 12px; color: var(--ink2); }
+.warn { margin: 10px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--amber-bg); color: var(--amber-ink); font-size: 13px; }
+.status { margin: 8px 0 0; font-size: 14px; }
+.status.err { color: #A4262C; }
+
+.empty { text-align: center; padding: 28px 8px; }
+.empty h2 { margin: 0 0 6px; font-size: 19px; }
+.empty p { margin: 0 auto 18px; max-width: 34ch; color: var(--ink2); font-size: 14px; }
+.empty .btn { min-height: 52px; font-size: 17px; padding: 14px 22px; }
+
+.sched { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.mono { direction: ltr; text-align: start; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+
+@media (min-width: 700px) {
+  .fact { flex-direction: row; gap: 16px; align-items: baseline; }
+  .fact-label { flex: 0 0 140px; }
+  .fact-value { flex: 1; }
+  .sched { flex-direction: row; align-items: flex-end; }
+  .sched > .field { flex: 1; margin: 0; }
+}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <div class="brand">
+      <h1>دكاترة مصر الجديدة</h1>
+      <p id="me-line" class="me-line" hidden></p>
+    </div>
+    <nav class="nav" aria-label="أقسام التطبيق">
+      <a href="#/" data-nav="list">الدكاترة</a>
+      <a href="#/backup" data-nav="backup">نسخة احتياطية</a>
+    </nav>
+  </div>
+</header>
+<main id="app" class="app" aria-live="polite"></main>
+<footer class="foot">
+  <p>البيانات بتتخزن على جهازك انت بس، ومش بتتبعت لأي مكان. اعمل نسخة احتياطية قبل ما تمسح بيانات المتصفح.</p>
+</footer>
+<script>
+/* لستة دكاترة مصر الجديدة — أداة شخصية. البيانات كلها بتتخزن على الجهاز. */
+(function () {
+    'use strict';
+
+    var VAULT_KEY = 'yd.vault.v1';
+    var DEVICE_KEY = 'yd.device.v1';
+    var ITERATIONS = 250000;
+    var TYPES = ['أوردر', 'فيدباك', 'ملاحظة'];
+    var app = document.getElementById('app');
+    var meLine = document.getElementById('me-line');
+
+    /* ---------------- state ---------------- */
+
+    var data = null;
+    var vault = { key: null, salt: null };
+    var ui = {
+        query: '',
+        filter: 'all',
+        status: '',
+        error: '',
+        form: null,
+        editing: false,
+        confirmDoctorDelete: false,
+        pendingImport: null,
+        importCounts: '',
+        paste: '',
+        saveFailed: false
+    };
+
+    function emptyData() {
+        return {
+            version: 1,
+            importedAt: '',
+            source: { region: '', updated: '' },
+            order: [],
+            doctors: {},
+            own: [],
+            edits: {},
+            added: [],
+            dels: [],
+            entryDels: [],
+            me: { name: '', phone: '' }
+        };
+    }
+
+    function normalize(raw) {
+        var d = emptyData();
+        if (!raw || typeof raw !== 'object') return d;
+        d.version = 1;
+        d.importedAt = raw.importedAt || '';
+        d.source = { region: (raw.source && raw.source.region) || '', updated: (raw.source && raw.source.updated) || '' };
+        d.order = Array.isArray(raw.order) ? raw.order.slice() : [];
+        d.doctors = raw.doctors && typeof raw.doctors === 'object' ? raw.doctors : {};
+        d.own = Array.isArray(raw.own) ? raw.own : [];
+        d.edits = raw.edits && typeof raw.edits === 'object' ? raw.edits : {};
+        d.added = Array.isArray(raw.added) ? raw.added : [];
+        d.dels = Array.isArray(raw.dels) ? raw.dels.slice() : [];
+        d.entryDels = Array.isArray(raw.entryDels) ? raw.entryDels.slice() : [];
+        d.me = { name: (raw.me && raw.me.name) || '', phone: (raw.me && raw.me.phone) || '' };
+        return d;
+    }
+
+    /* ---------------- crypto: the list on this device is encrypted with his code ---------------- */
+
+    function hasCrypto() {
+        return !!(window.crypto && window.crypto.subtle && window.crypto.subtle.importKey);
+    }
+
+    function b64(buffer) {
+        var bytes = new Uint8Array(buffer);
+        var out = '';
+        for (var i = 0; i < bytes.length; i += 1) out += String.fromCharCode(bytes[i]);
+        return btoa(out);
+    }
+
+    function unb64(text) {
+        var raw = atob(text);
+        var bytes = new Uint8Array(raw.length);
+        for (var i = 0; i < raw.length; i += 1) bytes[i] = raw.charCodeAt(i);
+        return bytes;
+    }
+
+    function readMeta() {
+        try {
+            var raw = localStorage.getItem(VAULT_KEY);
+            if (!raw) return null;
+            var meta = JSON.parse(raw);
+            if (!meta || !meta.salt || !meta.iv || !meta.ct) return null;
+            return meta;
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function readDeviceKey() {
+        try {
+            return localStorage.getItem(DEVICE_KEY);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function clearDeviceKey() {
+        try {
+            localStorage.removeItem(DEVICE_KEY);
+        } catch (e) {}
+    }
+
+    async function deriveKey(code, saltBytes, iterations) {
+        var base = await crypto.subtle.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey(
+            { name: 'PBKDF2', salt: saltBytes, iterations: iterations, hash: 'SHA-256' },
+            base,
+            { name: 'AES-GCM', length: 256 },
+            true,
+            ['encrypt', 'decrypt']
+        );
+    }
+
+    async function importRawKey(text) {
+        return crypto.subtle.importKey('raw', unb64(text), { name: 'AES-GCM', length: 256 }, true, ['encrypt', 'decrypt']);
+    }
+
+    async function rememberDevice(key) {
+        try {
+            var raw = await crypto.subtle.exportKey('raw', key);
+            localStorage.setItem(DEVICE_KEY, b64(raw));
+        } catch (e) {}
+    }
+
+    async function decryptVault(meta, key) {
+        var plain = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: unb64(meta.iv) },
+            key,
+            unb64(meta.ct)
+        );
+        return JSON.parse(new TextDecoder().decode(plain));
+    }
+
+    async function writeVault() {
+        var salt = vault.salt;
+        var iv = crypto.getRandomValues(new Uint8Array(12));
+        var payload = JSON.stringify({ data: data });
+        var cipher = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, vault.key, new TextEncoder().encode(payload));
+        localStorage.setItem(
+            VAULT_KEY,
+            JSON.stringify({ v: 2, salt: salt, iterations: ITERATIONS, iv: b64(iv), ct: b64(cipher) })
+        );
+    }
+
+    function persist() {
+        if (!vault.key) return false;
+        writeVault()
+            .then(function () {
+                ui.saveFailed = false;
+            })
+            .catch(function () {
+                ui.saveFailed = true;
+            });
+        return true;
+    }
+
+    /* ---------------- lock screens ---------------- */
+
+    function lockShell(inner) {
+        app.innerHTML = '<div class="card">' + inner + '</div>';
+        meLine.hidden = true;
+    }
+
+    function renderSetup() {
+        lockShell(
+            '<h2>اختار كود سري للتطبيق</h2>' +
+            '<p class="hint">الكود ده بيقفل التطبيق وبيشفّر اللستة على الموبايل ده. مفيش استرجاع لو نسيته، فاحفظه في مكان آمن.</p>' +
+            '<label class="field"><span>الكود (٦ حروف أو أرقام على الأقل)</span><input class="input" id="code1" type="password" inputmode="text" autocomplete="new-password"></label>' +
+            '<label class="field"><span>اكتبه تاني</span><input class="input" id="code2" type="password" inputmode="text" autocomplete="new-password"></label>' +
+            '<div class="actions"><button class="btn primary" id="do-setup" type="button">ابدأ</button></div>' +
+            '<p class="status" id="lock-status"></p>'
+        );
+        document.getElementById('do-setup').addEventListener('click', async function () {
+            var code1 = document.getElementById('code1').value;
+            var code2 = document.getElementById('code2').value;
+            var status = document.getElementById('lock-status');
+            if (code1.length < 6) {
+                status.className = 'status err';
+                status.textContent = 'الكود لازم ٦ حروف أو أرقام على الأقل.';
+                return;
+            }
+            if (code1 !== code2) {
+                status.className = 'status err';
+                status.textContent = 'الكودين مش زي بعض.';
+                return;
+            }
+            status.className = 'status';
+            status.textContent = 'بنجهّز التطبيق…';
+            try {
+                var saltBytes = crypto.getRandomValues(new Uint8Array(16));
+                vault.salt = b64(saltBytes);
+                vault.key = await deriveKey(code1, saltBytes, ITERATIONS);
+                data = emptyData();
+                await writeVault();
+                await rememberDevice(vault.key);
+                render();
+            } catch (e) {
+                status.className = 'status err';
+                status.textContent = 'حصلت مشكلة في تجهيز التطبيق. جرّب تاني.';
+            }
+        });
+    }
+
+    function renderUnlock(meta) {
+        lockShell(
+            '<h2>ادخل الكود السري</h2>' +
+            '<p class="hint">اللستة على الموبايل ده مشفّرة بالكود اللي اخترته.</p>' +
+            '<label class="field"><span>الكود</span><input class="input" id="code" type="password" inputmode="text" autocomplete="current-password"></label>' +
+            '<div class="actions"><button class="btn primary" id="do-unlock" type="button">افتح</button></div>' +
+            '<p class="status" id="lock-status"></p>' +
+            '<p class="hint">لو نسيت الكود مفيش طريقة ترجع اللستة من الموبايل ده. لو عندك نسخة احتياطية منشّرة بره، تقدر تمسح التطبيق وتبدأ من جديد وتستوردها.</p>'
+        );
+        var input = document.getElementById('code');
+        var submit = async function () {
+            var code = input.value;
+            var status = document.getElementById('lock-status');
+            if (!code) return;
+            status.className = 'status';
+            status.textContent = 'بنفتح…';
+            try {
+                var key = await deriveKey(code, unb64(meta.salt), meta.iterations || ITERATIONS);
+                var plain = await decryptVault(meta, key);
+                vault.key = key;
+                data = normalize(plain.data);
+                await rememberDevice(key);
+                render();
+            } catch (e) {
+                status.className = 'status err';
+                status.textContent = 'الكود غلط.';
+            }
+        };
+        document.getElementById('do-unlock').addEventListener('click', submit);
+        input.addEventListener('keydown', function (event) {
+            if (event.key === 'Enter') submit();
+        });
+    }
+
+    function lockApp() {
+        vault.key = null;
+        data = null;
+        clearDeviceKey();
+        boot();
+    }
+
+    function renderCryptoProblem() {
+        lockShell(
+            '<h2>التطبيق محتاج اتصال آمن</h2>' +
+            '<p class="hint">افتح الصفحة من لينك بيبدأ بـ https عشان التشفير يشتغل.</p>'
+        );
+    }
+
+    /* ---------------- helpers ---------------- */
+
+    function esc(value) {
+        return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+            return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+    }
+
+    function uid() {
+        return Math.random().toString(36).slice(2, 10);
+    }
+
+    function todayISO() {
+        return new Date().toISOString().slice(0, 10);
+    }
+
+    function sortKeyFromDate(text) {
+        var value = String(text || '').trim();
+        if (!value) return '';
+        var iso = value.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+        if (iso) return iso[1] + '-' + pad(iso[2]) + '-' + pad(iso[3]);
+        var dmy = value.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+        if (dmy) return dmy[3] + '-' + pad(dmy[2]) + '-' + pad(dmy[1]);
+        var dm = value.match(/^(\d{1,2})\/(\d{1,2})$/);
+        if (dm) return new Date().getFullYear() + '-' + pad(dm[2]) + '-' + pad(dm[1]);
+        return '';
+    }
+
+    function pad(value) {
+        return String(value).length < 2 ? '0' + value : String(value);
+    }
+
+    function normalizeAr(text) {
+        return String(text || '')
+            .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+            .replace(/[أإآٱ]/g, 'ا')
+            .replace(/ى/g, 'ي')
+            .replace(/ة/g, 'ه')
+            .replace(/[٠-٩]/g, function (digit) {
+                return String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit));
+            })
+            .toLowerCase()
+            .replace(/\s+/g, ' ')
+            .trim();
+    }
+
+    function countLabel(count, one, two, few, many) {
+        if (count === 1) return one;
+        if (count === 2) return two;
+        if (count >= 3 && count <= 10) return count + ' ' + few;
+        return count + ' ' + many;
+    }
+
+    function splitList(text) {
+        return String(text || '')
+            .split(/[،,\n]/)
+            .map(function (item) {
+                return item.trim();
+            })
+            .filter(Boolean);
+    }
+
+    function sortEntries(list) {
+        return list
+            .map(function (entry, index) {
+                return { entry: entry, index: index };
+            })
+            .sort(function (left, right) {
+                if (left.entry.sort && right.entry.sort) {
+                    var byDate = right.entry.sort.localeCompare(left.entry.sort);
+                    return byDate !== 0 ? byDate : left.index - right.index;
+                }
+                if (left.entry.sort) return -1;
+                if (right.entry.sort) return 1;
+                return left.index - right.index;
+            })
+            .map(function (item) {
+                return item.entry;
+            });
+    }
+
+    /* ---------------- views ---------------- */
+
+    function applyEdits(key, record) {
+        var patch = (data.edits && data.edits[key]) || {};
+        var merged = {};
+        ['name', 'centers', 'address', 'phones', 'schedule'].forEach(function (field) {
+            merged[field] = patch[field] !== undefined ? patch[field] : record[field];
+        });
+        merged.products = record.products || [];
+        merged.entries = record.entries || [];
+        return merged;
+    }
+
+    function makeView(key, record, base) {
+        var gone = data.entryDels || [];
+        var imported = (record.entries || [])
+            .map(function (item, index) {
+                return {
+                    date: item.date,
+                    sort: sortKeyFromDate(item.date),
+                    dateNote: item.dateNote || '',
+                    type: item.type,
+                    text: item.text,
+                    source: item.source || '',
+                    added: item.added || '',
+                    id: 'b|' + key + '|' + index,
+                    own: false,
+                    deletable: true
+                };
+            })
+            .filter(function (item) {
+                return gone.indexOf(item.id) === -1;
+            });
+        var extra = (data.added || [])
+            .filter(function (entry) {
+                return entry.doctor === key && !entry.deleted;
+            })
+            .map(function (entry) {
+                return {
+                    date: entry.date,
+                    sort: sortKeyFromDate(entry.date),
+                    dateNote: '',
+                    type: entry.type,
+                    text: entry.text,
+                    source: 'إضافة من التطبيق',
+                    added: entry.created,
+                    id: entry.id,
+                    own: true,
+                    deletable: true
+                };
+            });
+        var entries = sortEntries(imported.concat(extra));
+        var orderCount = entries.filter(function (entry) { return entry.type === 'أوردر'; }).length;
+        var feedbackCount = entries.filter(function (entry) { return entry.type === 'فيدباك'; }).length;
+        var noteCount = entries.filter(function (entry) { return entry.type === 'ملاحظة'; }).length;
+        return {
+            key: key,
+            name: record.name || '',
+            centers: record.centers || [],
+            address: record.address || '',
+            phones: record.phones || [],
+            schedule: record.schedule || [],
+            products: record.products || [],
+            entries: entries,
+            orderCount: orderCount,
+            feedbackCount: feedbackCount,
+            noteCount: noteCount,
+            active: entries.length > 0,
+            base: !!base,
+            haystack: normalizeAr(
+                [record.name, (record.centers || []).join(' '), record.address, (record.phones || []).join(' ')].join(' ')
+            )
+        };
+    }
+
+    function views() {
+        var list = [];
+        if (!data) return list;
+        var dels = data.dels || [];
+        (data.order || []).forEach(function (key) {
+            if (data.doctors[key] && dels.indexOf(key) === -1) list.push(makeView(key, applyEdits(key, data.doctors[key]), true));
+        });
+        (data.own || []).forEach(function (record) {
+            if (dels.indexOf('own:' + record.id) === -1) list.push(makeView('own:' + record.id, record, false));
+        });
+        return list;
+    }
+
+    function stats(list) {
+        var out = { total: list.length, active: 0, orders: 0, feedback: 0, notes: 0 };
+        list.forEach(function (doctor) {
+            if (doctor.active) out.active += 1;
+            out.orders += doctor.orderCount;
+            out.feedback += doctor.feedbackCount;
+            out.notes += doctor.noteCount;
+        });
+        return out;
+    }
+
+    function findDoctor(key) {
+        var found = null;
+        views().forEach(function (doctor) {
+            if (doctor.key === key) found = doctor;
+        });
+        return found;
+    }
+
+    /* ---------------- routing ---------------- */
+
+    function parseRoute() {
+        var hash = location.hash.replace(/^#/, '');
+        if (!hash || hash === '/') return { name: 'list' };
+        if (hash.indexOf('/d/') === 0) return { name: 'doctor', key: decodeURIComponent(hash.slice(3)) };
+        if (hash === '/add') return { name: 'add' };
+        if (hash === '/backup') return { name: 'backup' };
+        return { name: 'list' };
+    }
+
+    /* ---------------- render: shell bits ---------------- */
+
+    function renderMeLine() {
+        if (!data || (!data.me.name && !data.me.phone)) {
+            meLine.hidden = true;
+            meLine.innerHTML = '';
+            return;
+        }
+        meLine.hidden = false;
+        var parts = [];
+        if (data.me.name) parts.push('<b>' + esc(data.me.name) + '</b>');
+        if (data.me.phone) {
+            parts.push('<a href="tel:' + esc(data.me.phone.replace(/[^\d+]/g, '')) + '" dir="ltr">' + esc(data.me.phone) + '</a>');
+        }
+        meLine.innerHTML = parts.join(' · ');
+    }
+
+    function markNav(route) {
+        var links = document.querySelectorAll('.nav a');
+        for (var i = 0; i < links.length; i += 1) {
+            var isBackup = links[i].getAttribute('data-nav') === 'backup';
+            links[i].className = route.name === 'backup' ? (isBackup ? 'on' : '') : isBackup ? '' : 'on';
+        }
+    }
+
+    function saveBanner() {
+        if (!ui.saveFailed) return '';
+        return '<p class="warn">المتصفح مش قادر يحفظ على الجهاز ده. نزّل نسخة احتياطية قبل ما تقفل الصفحة.</p>';
+    }
+
+    /* ---------------- render: list ---------------- */
+
+    function filtered() {
+        var needle = normalizeAr(ui.query);
+        return views().filter(function (doctor) {
+            if (ui.filter === 'active' && !doctor.active) return false;
+            if (ui.filter === 'idle' && doctor.active) return false;
+            if (!needle) return true;
+            return doctor.haystack.indexOf(needle) !== -1;
+        });
+    }
+
+    function renderEmpty() {
+        app.innerHTML =
+            '<div class="card empty">' +
+            '<h2>لسه مفيش لستة على الجهاز ده</h2>' +
+            '<p>استورد ملف <bdi>doctor-log.json</bdi> اللي فيه لستة دكاترتك. الملف بيتقرا على الموبايل ده بس، ومفيش حاجة بتتبعت لأي سيرفر.</p>' +
+            '<button class="btn primary" id="pick-file">استيراد لستة الدكاترة</button>' +
+            '<input type="file" id="file-input" accept=".json,application/json" hidden>' +
+            '<p class="hint" id="import-status"></p>' +
+            '<label class="field"><span>أو الصق نص اللستة هنا</span>' +
+            '<textarea class="textarea mono" id="empty-paste" rows="4" placeholder="{ ... }"></textarea></label>' +
+            '<div class="actions"><button class="btn" id="empty-paste-go">استورد من النص</button></div>' +
+            '<p class="hint">لو عندك نسخة احتياطية من التطبيق، <a href="#/backup">الصقها من هنا</a>.</p>' +
+            '</div>';
+
+        var input = document.getElementById('file-input');
+        document.getElementById('pick-file').addEventListener('click', function () {
+            input.click();
+        });
+        document.getElementById('empty-paste-go').addEventListener('click', function () {
+            var status = document.getElementById('import-status');
+            var text = document.getElementById('empty-paste').value;
+            if (!text || !text.trim()) {
+                status.textContent = 'الصق نص اللستة الأول.';
+                return;
+            }
+            try {
+                data = importFromText(text);
+                persist();
+                render();
+            } catch (e) {
+                status.textContent = importError(e);
+            }
+        });
+        input.addEventListener('change', function () {
+            var file = input.files && input.files[0];
+            if (!file) return;
+            var reader = new FileReader();
+            reader.onload = function () {
+                var status = document.getElementById('import-status');
+                try {
+                    data = importFromText(String(reader.result));
+                    persist();
+                    render();
+                } catch (e) {
+                    if (status) status.textContent = importError(e);
+                }
+            };
+            reader.onerror = function () {
+                var status = document.getElementById('import-status');
+                if (status) status.textContent = 'مش عارف أقرا الملف ده. جرّب تختاره تاني.';
+            };
+            reader.readAsText(file);
+        });
+    }
+
+    function metaLine(doctor) {
+        var parts = [];
+        if (doctor.centers.length) parts.push('<bdi>' + esc(doctor.centers.join(' · ')) + '</bdi>');
+        if (doctor.address.trim()) parts.push('<bdi>' + esc(doctor.address.trim()) + '</bdi>');
+        if (!parts.length) return 'مفيش مركز أو عنوان مسجل';
+        return parts.join(' — ');
+    }
+
+    function renderList() {
+        if (!data || (!data.order.length && !data.own.length)) {
+            renderEmpty();
+            return;
+        }
+        var list = views();
+        var total = stats(list);
+        app.innerHTML =
+            '<p class="strip">' +
+            '<span><b>' + total.total + '</b> دكتور</span>' +
+            '<span><b>' + total.active + '</b> عليهم نشاط</span>' +
+            '<span><b>' + total.orders + '</b> أوردر</span>' +
+            '<span><b>' + total.feedback + '</b> فيدباك</span>' +
+            '<span><b>' + total.notes + '</b> ملاحظة</span>' +
+            '</p>' +
+            '<label class="field"><span>دوّر بالاسم أو المركز أو العنوان</span>' +
+            '<input class="input" id="search" type="search" value="' + esc(ui.query) + '" autocomplete="off"></label>' +
+            '<div class="filters" id="filters">' +
+            '<button data-filter="all">الكل</button>' +
+            '<button data-filter="active">عليهم نشاط</button>' +
+            '<button data-filter="idle">من غير نشاط</button>' +
+            '</div>' +
+            '<p class="count" id="count"></p>' +
+            '<div id="results"></div>' +
+            '<div class="actions" style="margin-top:16px">' +
+            '<a class="btn" href="#/add">ضيف دكتور للستة</a>' +
+            '</div>' +
+            saveBanner();
+
+        document.getElementById('search').addEventListener('input', function (event) {
+            ui.query = event.target.value;
+            paintResults();
+        });
+        document.getElementById('filters').addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-filter]');
+            if (!button) return;
+            ui.filter = button.getAttribute('data-filter');
+            paintFilterButtons();
+            paintResults();
+        });
+        paintFilterButtons();
+        paintResults();
+    }
+
+    function paintFilterButtons() {
+        var buttons = document.querySelectorAll('#filters button');
+        for (var i = 0; i < buttons.length; i += 1) {
+            var on = buttons[i].getAttribute('data-filter') === ui.filter;
+            buttons[i].className = on ? 'on' : '';
+            buttons[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+    }
+
+    function paintResults() {
+        var box = document.getElementById('results');
+        var count = document.getElementById('count');
+        if (!box || !count) return;
+        var list = filtered();
+        var total = views().length;
+        count.textContent = 'بيظهر ' + list.length + ' من ' + total + ' دكتور';
+        if (!list.length) {
+            box.innerHTML =
+                '<div class="card"><h3>مفيش دكتور بالشكل ده</h3><p class="hint">جرّب كلمة تانية، أو غيّر الفلتر لـ«الكل».</p></div>';
+            return;
+        }
+        var rows = list
+            .map(function (doctor) {
+                var badge = doctor.active
+                    ? '<span class="badge">' + countLabel(doctor.entries.length, 'إدخال واحد', 'إدخالين', 'إدخالات', 'إدخال') + '</span>'
+                    : '<span class="idle">بدون نشاط</span>';
+                return (
+                    '<li><a class="row" href="#/d/' +
+                    encodeURIComponent(doctor.key) +
+                    '"><span class="row-main"><span class="row-name">' +
+                    esc(doctor.name) +
+                    '</span><span class="row-meta">' +
+                    metaLine(doctor) +
+                    '</span></span>' +
+                    badge +
+                    '</a></li>'
+                );
+            })
+            .join('');
+        box.innerHTML = '<ul class="list">' + rows + '</ul>';
+    }
+
+    /* ---------------- render: doctor ---------------- */
+
+    function entryHtml(entry, index) {
+        var date = entry.date
+            ? '<span class="date"><bdi>' + esc(entry.date) + '</bdi></span>'
+            : '<span class="date none">بدون تاريخ</span>';
+        var del = entry.deletable && entry.id ? '<button class="del" data-del-entry="' + esc(entry.id) + '">امسح الإدخال</button>' : '';
+        var source = entry.source ? '<p class="esrc">المصدر: ' + esc(entry.source) + (entry.added ? ' · أضيف <bdi>' + esc(entry.added) + '</bdi>' : '') + '</p>' : '';
+        var note = entry.dateNote ? '<p class="enote">' + esc(entry.dateNote) + '</p>' : '';
+        return (
+            '<li class="entry">' +
+            '<div class="entry-top"><span class="type" data-type="' + esc(entry.type) + '">' + esc(entry.type) + '</span>' +
+            date +
+            del +
+            '</div>' +
+            '<p class="etext">' + esc(entry.text) + '</p>' +
+            note +
+            source +
+            '</li>'
+        );
+    }
+
+    function renderDoctor(route) {
+        var doctor = findDoctor(route.key);
+        if (!doctor) {
+            app.innerHTML =
+                '<div class="card"><h3>اختار دكتور من الستة</h3><p class="hint">ارجع للستة ودوس على اسم الدكتور اللي عايزه.</p>' +
+                '<a class="btn" href="#/">رجوع للستة</a></div>';
+            return;
+        }
+        var facts =
+            '<div class="facts">' +
+            factRow('المراكز', doctor.centers.length ? '<bdi>' + esc(doctor.centers.join(' · ')) + '</bdi>' : 'مفيش مركز مسجل') +
+            factRow('العنوان', doctor.address ? '<bdi>' + esc(doctor.address) + '</bdi>' : 'مفيش عنوان مسجل') +
+            factRow(
+                'الموبايل',
+                doctor.phones.length
+                    ? doctor.phones
+                          .map(function (phone) {
+                              return '<a href="tel:' + esc(phone.replace(/[^\d+]/g, '')) + '" dir="ltr">' + esc(phone) + '</a>';
+                          })
+                          .join(' · ')
+                    : 'مفيش رقم مسجل'
+            ) +
+            factRow(
+                'المواعيد',
+                doctor.schedule.length
+                    ? doctor.schedule
+                          .map(function (item) {
+                              return (item.center ? '<bdi>' + esc(item.center) + '</bdi>: ' : '') + esc(item.text);
+                          })
+                          .join('<br>')
+                    : 'مفيش مواعيد مسجلة'
+            ) +
+            '</div>';
+
+        var callbox = data.me.phone
+            ? '<div class="callbox"><span class="hint">لو محتاج تكلم المندوب: ' +
+              esc(data.me.name || '') +
+              '</span><a href="tel:' +
+              esc(data.me.phone.replace(/[^\d+]/g, '')) +
+              '" dir="ltr">' +
+              esc(data.me.phone) +
+              '</a></div>'
+            : '<div class="callbox"><span class="hint">لو عايز رقمك يظهر على الشاشة دي، اكتبه من صفحة <a href="#/backup">بياناتي</a>.</span></div>';
+
+        var products = doctor.products.length
+            ? '<div class="pchips">' +
+              doctor.products
+                  .map(function (product) {
+                      return '<span class="pchip">' + esc(product) + '</span>';
+                  })
+                  .join('') +
+              '</div>'
+            : '';
+
+        var counts = doctor.active
+            ? [
+                  countLabel(doctor.entries.length, 'إدخال واحد', 'إدخالين', 'إدخالات', 'إدخال'),
+                  doctor.orderCount ? countLabel(doctor.orderCount, 'أوردر واحد', 'أوردرين', 'أوردرات', 'أوردر') : '',
+                  doctor.feedbackCount ? countLabel(doctor.feedbackCount, 'فيدباك واحد', 'فيدباكين', 'فيدباك', 'فيدباك') : '',
+                  doctor.noteCount ? countLabel(doctor.noteCount, 'ملاحظة واحدة', 'ملاحظتين', 'ملاحظات', 'ملاحظة') : ''
+              ]
+                  .filter(Boolean)
+                  .join(' · ')
+            : 'مفيش نشاط مسجل للدكتور ده لسه';
+
+        var entries = doctor.entries.length
+            ? '<ul class="entries">' +
+              doctor.entries
+                  .map(function (entry, index) {
+                      return entryHtml(entry, index);
+                  })
+                  .join('') +
+              '</ul>'
+            : '<p class="hint">الدكتور موجود في الستة، بس مفيش أوردر أو فيدباك متسجل عليه. أول ما تضيف إدخال هيظهر هنا.</p>';
+
+        app.innerHTML =
+            '<a class="back" href="#/">← رجوع للستة</a>' +
+            '<div class="card">' +
+            '<h2>' + esc(doctor.name) + '</h2>' +
+            facts +
+            callbox +
+            products +
+            '<p class="count">' + counts + '</p>' +
+            entries +
+            '</div>' +
+            '<div class="card" id="entry-card"><h3>إدخال جديد على الدكتور</h3>' + entryFormHtml() + '</div>' +
+            '<div class="card" id="doctor-card"><h3>بيانات الدكتور</h3>' + doctorEditHtml(doctor) + '</div>' +
+            saveBanner();
+
+        wireEntryForm(doctor);
+        wireDoctorEdit(doctor);
+    }
+
+    function factRow(label, value) {
+        return '<div class="fact"><span class="fact-label">' + label + '</span><span class="fact-value">' + value + '</span></div>';
+    }
+
+    function entryFormHtml() {
+        return (
+            '<div class="filters" id="type-row">' +
+            TYPES.map(function (type, index) {
+                return '<button type="button" data-type="' + type + '" class="' + (index === 0 ? 'on' : '') + '">' + type + '</button>';
+            }).join('') +
+            '</div>' +
+            '<label class="field"><span>التاريخ (اختياري)</span><input class="input" id="entry-date" inputmode="numeric" placeholder="9/12"></label>' +
+            '<p class="hint">اكتب التاريخ زي ما هو مكتوب عندك (مثال: 9/12 أو 9/12/2026)، أو سيبه فاضي.</p>' +
+            '<label class="field"><span>الإدخال</span><textarea class="textarea" id="entry-text" rows="5" placeholder="اكتب الأوردر أو الفيدباك بكلامك"></textarea></label>' +
+            '<div class="actions"><button class="btn primary" id="save-entry" type="button">احفظ الإدخال</button></div>' +
+            '<p class="status" id="entry-status"></p>'
+        );
+    }
+
+    function wireEntryForm(doctor) {
+        var typeRow = document.getElementById('type-row');
+        var current = TYPES[0];
+        typeRow.addEventListener('click', function (event) {
+            var button = event.target.closest('button[data-type]');
+            if (!button) return;
+            current = button.getAttribute('data-type');
+            var buttons = typeRow.querySelectorAll('button');
+            for (var i = 0; i < buttons.length; i += 1) buttons[i].className = buttons[i] === button ? 'on' : '';
+        });
+        document.getElementById('save-entry').addEventListener('click', function () {
+            var text = document.getElementById('entry-text').value.trim();
+            var date = document.getElementById('entry-date').value.trim();
+            var status = document.getElementById('entry-status');
+            if (!text) {
+                status.textContent = 'اكتب الأوردر أو الفيدباك الأول.';
+                return;
+            }
+            data.added.unshift({ id: uid(), doctor: doctor.key, type: current, date: date, text: text, created: todayISO() });
+            persist();
+            render();
+            var fresh = document.getElementById('entry-status');
+            if (fresh) fresh.textContent = 'الإدخال اتضاف لسجل الدكتور.';
+        });
+    }
+
+    function doctorEditHtml(doctor) {
+        if (!ui.editing) {
+            var n = doctor.entries.length;
+            var what = n > 0 ? 'هيتشال من الستة، ومعه ' + n + ' من الإدخالات اللي عليه.' : 'هيتشال من الستة، ومفيش عليه إدخالات.';
+            var del = ui.confirmDoctorDelete
+                ? '<p class="hint">' + what + ' تقدر ترجّعه من صفحة النسخة الاحتياطية.</p>' +
+                  '<div class="actions"><button class="btn primary" id="del-doctor">أيوه امسحه</button>' +
+                  '<button class="btn ghost" id="cancel-del-doctor">إلغاء</button></div>'
+                : '<div class="actions"><button class="btn ghost" id="ask-del-doctor">امسح الدكتور من الستة</button></div>';
+            return '<div class="actions"><button class="btn" id="edit-doctor">عدّل البيانات</button></div>' + del;
+        }
+        var form = ui.form || {
+            name: doctor.name,
+            centers: doctor.centers.join('، '),
+            address: doctor.address,
+            phones: doctor.phones.join('، '),
+            sched: doctor.schedule.map(function (item) {
+                return { center: item.center, text: item.text };
+            })
+        };
+        ui.form = form;
+        return doctorFormHtml(form, 'احفظ التعديل');
+    }
+
+    function doctorFormHtml(form, saveLabel) {
+        var rows = form.sched
+            .map(function (item, index) {
+                return (
+                    '<div class="sched" data-row="' + index + '">' +
+                    '<label class="field"><span>المركز</span><input class="input" data-sched="center" data-row="' + index + '" value="' + esc(item.center) + '"></label>' +
+                    '<label class="field"><span>المواعيد</span><input class="input" data-sched="text" data-row="' + index + '" value="' + esc(item.text) + '"></label>' +
+                    '<button class="btn ghost" type="button" data-del-row="' + index + '">امسح</button>' +
+                    '</div>'
+                );
+            })
+            .join('');
+        return (
+            '<div class="form">' +
+            '<label class="field"><span>اسم الدكتور</span><input class="input" id="f-name" value="' + esc(form.name) + '"></label>' +
+            '<label class="field"><span>المراكز (افصل بينهم بفاصلة)</span><input class="input" id="f-centers" value="' + esc(form.centers) + '"></label>' +
+            '<label class="field"><span>العنوان</span><input class="input" id="f-address" value="' + esc(form.address) + '"></label>' +
+            '<label class="field"><span>الموبايل (افصل بين الأرقام بفاصلة)</span><input class="input" id="f-phones" value="' + esc(form.phones) + '"></label>' +
+            '<p class="hint">المواعيد:</p>' +
+            '<div id="sched-rows">' + rows + '</div>' +
+            '<div class="actions"><button class="btn ghost" type="button" id="add-sched">ضيف سطر مواعيد</button></div>' +
+            '<div class="actions"><button class="btn primary" type="button" id="save-doctor">' + saveLabel + '</button>' +
+            '<button class="btn ghost" type="button" id="cancel-doctor">إلغاء</button></div>' +
+            '<p class="status" id="doctor-status"></p>' +
+            '</div>'
+        );
+    }
+
+    function readForm() {
+        var form = ui.form;
+        var name = document.getElementById('f-name');
+        if (!form || !name) return form;
+        form.name = name.value;
+        form.centers = document.getElementById('f-centers').value;
+        form.address = document.getElementById('f-address').value;
+        form.phones = document.getElementById('f-phones').value;
+        return form;
+    }
+
+    function wireDoctorEdit(doctor) {
+        var editBtn = document.getElementById('edit-doctor');
+        if (editBtn) {
+            editBtn.addEventListener('click', function () {
+                ui.editing = true;
+                ui.form = null;
+                render();
+            });
+        }
+        var askDel = document.getElementById('ask-del-doctor');
+        if (askDel) {
+            askDel.addEventListener('click', function () {
+                ui.confirmDoctorDelete = true;
+                render();
+            });
+        }
+        var cancelDel = document.getElementById('cancel-del-doctor');
+        if (cancelDel) {
+            cancelDel.addEventListener('click', function () {
+                ui.confirmDoctorDelete = false;
+                render();
+            });
+        }
+        var doDel = document.getElementById('del-doctor');
+        if (doDel) {
+            doDel.addEventListener('click', function () {
+                if (!data.dels) data.dels = [];
+                if (data.dels.indexOf(doctor.key) === -1) data.dels.push(doctor.key);
+                if (data.edits) delete data.edits[doctor.key];
+                persist();
+                location.hash = '#/';
+            });
+        }
+
+        var formBox = document.getElementById('doctor-card');
+        formBox.addEventListener('click', function (event) {
+            var target = event.target;
+            if (target.id === 'add-sched') {
+                readForm();
+                ui.form.sched.push({ center: '', text: '' });
+                render();
+                return;
+            }
+            var delRow = target.getAttribute && target.getAttribute('data-del-row');
+            if (delRow !== null && delRow !== undefined) {
+                readForm();
+                ui.form.sched.splice(Number(delRow), 1);
+                render();
+                return;
+            }
+            if (target.id === 'cancel-doctor') {
+                ui.editing = false;
+                ui.form = null;
+                render();
+                return;
+            }
+            if (target.id === 'save-doctor') {
+                var form = readForm();
+                if (!form) return;
+                var status = document.getElementById('doctor-status');
+                if (!form.name.trim()) {
+                    if (status) status.textContent = 'اسم الدكتور مينفعش يفضل فاضي.';
+                    return;
+                }
+                var schedule = ui.form.sched
+                    .filter(function (item) {
+                        return (item.center || '').trim() || (item.text || '').trim();
+                    })
+                    .map(function (item) {
+                        return { center: (item.center || '').trim(), text: (item.text || '').trim() };
+                    });
+                var patch = {
+                    name: form.name.trim(),
+                    centers: splitList(form.centers),
+                    address: form.address.trim(),
+                    phones: splitList(form.phones),
+                    schedule: schedule
+                };
+                if (doctor.key.indexOf('own:') === 0) {
+                    var id = doctor.key.slice(4);
+                    data.own = data.own.map(function (item) {
+                        return item.id === id ? Object.assign({}, item, patch) : item;
+                    });
+                } else {
+                    data.edits[doctor.key] = Object.assign({}, data.edits[doctor.key] || {}, patch);
+                }
+                ui.editing = false;
+                ui.form = null;
+                persist();
+                render();
+            }
+        });
+        formBox.addEventListener('input', function (event) {
+            var target = event.target;
+            var row = target.getAttribute && target.getAttribute('data-row');
+            var field = target.getAttribute && target.getAttribute('data-sched');
+            if (row !== null && row !== undefined && field) {
+                if (!ui.form) return;
+                ui.form.sched[Number(row)][field] = target.value;
+            }
+        });
+    }
+
+    /* ---------------- render: add doctor ---------------- */
+
+    function renderAdd() {
+        ui.form = ui.form || { name: '', centers: '', address: '', phones: '', sched: [{ center: '', text: '' }] };
+        app.innerHTML =
+            '<a class="back" href="#/">← رجوع للستة</a>' +
+            '<div class="card"><h2>دكتور جديد</h2><p class="hint">ضيفه للستة، وبعدها تقدر تسجل عليه أوردرات وفيدباك.</p>' +
+            doctorFormHtml(ui.form, 'ضيف الدكتور') +
+            '</div>';
+        var box = document.getElementById('app');
+        box.addEventListener('click', function (event) {
+            var target = event.target;
+            if (target.id === 'add-sched') {
+                readForm();
+                ui.form.sched.push({ center: '', text: '' });
+                render();
+                return;
+            }
+            var delRow = target.getAttribute && target.getAttribute('data-del-row');
+            if (delRow !== null && delRow !== undefined) {
+                readForm();
+                ui.form.sched.splice(Number(delRow), 1);
+                render();
+                return;
+            }
+            if (target.id === 'cancel-doctor') {
+                ui.form = null;
+                location.hash = '#/';
+                return;
+            }
+            if (target.id === 'save-doctor') {
+                var form = readForm();
+                if (!form) return;
+                var status = document.getElementById('doctor-status');
+                if (!form.name.trim()) {
+                    if 
